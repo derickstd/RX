@@ -1,0 +1,17 @@
+export type Listing = {
+  id: string; title: string; type: 'House' | 'Apartment' | 'Land' | 'Commercial' | 'Hostel'
+  mode: 'Rent' | 'Sale'; price: number; period?: string; beds?: number; baths?: number
+  district: string; area: string; landmark: string; lat: number; lng: number
+  verified: boolean; phone: string; amenities: string[]; blurb: string; hue: number
+}
+export const ugx = (n: number) => 'UGX ' + n.toLocaleString('en-UG')
+export const listings: Listing[] = [
+  { id: '1', title: '2-bedroom flat with water tank', type: 'Apartment', mode: 'Rent', price: 900000, period: 'month', beds: 2, baths: 1, district: 'Kampala', area: 'Ntinda', landmark: 'Near Ntinda Shopping Complex', lat: 0.3536, lng: 32.6122, verified: true, phone: '256700000001', amenities: ['Water', 'Power', 'Security', 'Parking'], blurb: 'Quiet compound, tiled floors, gated. Ten minutes from the main road.', hue: 190 },
+  { id: '2', title: 'Family house in a gated estate', type: 'House', mode: 'Rent', price: 2500000, period: 'month', beds: 4, baths: 3, district: 'Wakiso', area: 'Najjera', landmark: 'Off Najjera–Kira road', lat: 0.3883, lng: 32.6406, verified: true, phone: '256700000002', amenities: ['Water', 'Power', 'Security', 'Parking'], blurb: 'Big garden, servant quarters, 24-hour guard.', hue: 150 },
+  { id: '3', title: 'Plot of land, ready title', type: 'Land', mode: 'Sale', price: 85000000, district: 'Mbarara', area: 'Kakoba', landmark: 'Near Kakoba Division offices', lat: -0.6072, lng: 30.6545, verified: false, phone: '256700000003', amenities: ['Power', 'Water'], blurb: '50 by 100 ft, freehold title, access road.', hue: 95 },
+  { id: '4', title: 'Student hostel rooms', type: 'Hostel', mode: 'Rent', price: 350000, period: 'semester', beds: 1, district: 'Mbarara', area: 'Kamukuzi', landmark: 'Opposite MUST gate', lat: -0.6133, lng: 30.6612, verified: true, phone: '256700000004', amenities: ['Water', 'Power', 'Security'], blurb: 'Single and double rooms, shared kitchen, close to campus.', hue: 40 },
+  { id: '5', title: 'Lake-view apartment', type: 'Apartment', mode: 'Rent', price: 1800000, period: 'month', beds: 3, baths: 2, district: 'Entebbe', area: 'Kitoro', landmark: 'Near Entebbe Botanical Gardens', lat: 0.0512, lng: 32.4637, verified: true, phone: '256700000005', amenities: ['Water', 'Power', 'Security', 'Parking'], blurb: 'Balcony with lake view, backup generator.', hue: 205 },
+  { id: '6', title: 'Shop space on the main street', type: 'Commercial', mode: 'Rent', price: 1200000, period: 'month', district: 'Jinja', area: 'Main Street', landmark: 'Next to Jinja Post Office', lat: 0.4244, lng: 33.2041, verified: false, phone: '256700000006', amenities: ['Power', 'Security'], blurb: 'Ground-floor unit, high foot traffic.', hue: 20 },
+  { id: '7', title: '3-bedroom bungalow for sale', type: 'House', mode: 'Sale', price: 320000000, beds: 3, baths: 2, district: 'Kampala', area: 'Muyenga', landmark: 'Tank Hill road', lat: 0.2985, lng: 32.6027, verified: true, phone: '256700000007', amenities: ['Water', 'Power', 'Security', 'Parking'], blurb: 'Titled, on a quarter acre with a boys’ quarter.', hue: 120 },
+  { id: '8', title: 'Single room, self-contained', type: 'House', mode: 'Rent', price: 250000, period: 'month', beds: 1, baths: 1, district: 'Gulu', area: 'Layibi', landmark: 'Near Layibi roundabout', lat: 2.7747, lng: 32.2990, verified: false, phone: '256700000008', amenities: ['Water', 'Power'], blurb: 'Own meter, own toilet and shower, tiled.', hue: 60 },
+]
