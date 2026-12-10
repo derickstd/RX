@@ -4,7 +4,7 @@ create type acct_status as enum ('active','suspended','flagged','pending');
 
 create table profiles (
   id uuid primary key references auth.users on delete cascade,
-  full_name text, phone text unique, role user_role not null default 'tenant',
+  full_name text, phone text unique, district text, role user_role not null default 'tenant',
   status acct_status not null default 'active', country text default 'UG',
   credits bigint not null default 0 check (credits >= 0), workspace_owner uuid references profiles(id),
   created_at timestamptz default now());

@@ -1,8 +1,8 @@
 export type Listing = {
-  id: string; title: string; type: 'House' | 'Apartment' | 'Land' | 'Commercial' | 'Hostel'
+  id: string; title: string; type: string
   mode: 'Rent' | 'Sale'; price: number; period?: string; beds?: number; baths?: number
   district: string; area: string; landmark: string; lat: number; lng: number
-  verified: boolean; phone: string; amenities: string[]; blurb: string; hue: number
+  verified: boolean; phone: string; ownerId?: string; amenities: string[]; blurb: string; hue: number; photo?: string; photos?: string[]; status?: string; views?: number; likes?: number; dislikes?: number
 }
 export const ugx = (n: number) => 'UGX ' + n.toLocaleString('en-UG')
 export const listings: Listing[] = [

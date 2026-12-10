@@ -8,7 +8,7 @@ export type Settings = {
   brokerApproval: 'auto' | 'manual'
   messageFees: { sms: number; email: number; whatsapp: number } // credits per message, 0 = free
 }
-export type User = { id: string; name: string; phone: string; balance: number; status: 'active' | 'suspended' | 'flagged' }
+export type User = { id: string; name: string; phone: string; walletAddress: string; balance: number; status: 'active' | 'suspended' | 'flagged' }
 export type Tx = { id: string; at: string; userId: string; kind: 'buy' | 'transfer_out' | 'transfer_in' | 'cashout' | 'fee'; credits: number; note: string }
 export type State = { settings: Settings; users: User[]; txs: Tx[]; meId: string; notices: { at: string; text: string }[] }
 
@@ -16,9 +16,9 @@ export const initial = (): State => ({
   settings: { creditPriceUGX: 1000, rates: { UGX: 1, USD: 0.00027, KES: 0.035, RWF: 0.37 }, cashoutFeePct: 2, transferFeeCredits: 0,
     brokerApproval: 'manual', messageFees: { sms: 1, email: 0, whatsapp: 1 } },
   users: [
-    { id: 'u1', name: 'Amina Nakato', phone: '0700000001', balance: 50, status: 'active' },
-    { id: 'u2', name: 'Brian Okello', phone: '0700000002', balance: 10, status: 'active' },
-    { id: 'u3', name: 'Grace Mukamana', phone: '0700000003', balance: 0, status: 'flagged' },
+    { id: 'u1', name: 'Amina Nakato', phone: '0700000001', walletAddress: 'RX-DEMO-U1', balance: 50, status: 'active' },
+    { id: 'u2', name: 'Brian Okello', phone: '0700000002', walletAddress: 'RX-DEMO-U2', balance: 10, status: 'active' },
+    { id: 'u3', name: 'Grace Mukamana', phone: '0700000003', walletAddress: 'RX-DEMO-U3', balance: 0, status: 'flagged' },
   ],
   txs: [], meId: 'u1', notices: [],
 })
@@ -34,11 +34,11 @@ const add = (s: State, userId: string, kind: Tx['kind'], credits: number, note: 
 
 export const buy = (s: State, credits: number): State => { pos(credits); active(find(s, s.meId)); return add(s, s.meId, 'buy', credits, `Bought for UGX ${credits * s.settings.creditPriceUGX}`) }
 
-export const transfer = (s: State, toPhone: string, credits: number): State => {
+export const transfer = (s: State, toWalletAddress: string, credits: number): State => {
   pos(credits)
   const me = find(s, s.meId); active(me)
-  const to = s.users.find(u => u.phone === toPhone.trim())
-  if (!to) throw new Error('No Rx user has that phone number.')
+  const to = s.users.find(u => u.walletAddress.toUpperCase() === toWalletAddress.trim().toUpperCase())
+  if (!to) throw new Error('No Rx wallet has that address.')
   if (to.id === me.id) throw new Error('You cannot send credits to yourself.')
   active(to)
   const fee = s.settings.transferFeeCredits

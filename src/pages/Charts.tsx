@@ -49,11 +49,11 @@ export default function Charts() {
         <div className="mt-3 h-56">
           <ResponsiveContainer>
             {kind === 'bar' ? (
-              <BarChart data={monthly}><CartesianGrid vertical={false} stroke="#e3e8e2" /><XAxis dataKey="m" tickLine={false} /><YAxis tickFormatter={fmt} width={36} tickLine={false} axisLine={false} />
-                <Tooltip formatter={(v) => ugx(Number(v))} /><Bar dataKey="expected" fill="#e3e8e2" radius={[6, 6, 0, 0]} /><Bar dataKey="collected" fill="#0e3b43" radius={[6, 6, 0, 0]} /></BarChart>
+              <BarChart data={monthly}><CartesianGrid vertical={false} stroke="var(--rx-chart-grid)" /><XAxis dataKey="m" tickLine={false} /><YAxis tickFormatter={fmt} width={36} tickLine={false} axisLine={false} />
+                <Tooltip formatter={(v) => ugx(Number(v))} /><Bar dataKey="expected" fill="var(--rx-chart-muted)" radius={[6, 6, 0, 0]} /><Bar dataKey="collected" fill="var(--rx-chart-primary)" radius={[6, 6, 0, 0]} /></BarChart>
             ) : (
-              <LineChart data={monthly}><CartesianGrid vertical={false} stroke="#e3e8e2" /><XAxis dataKey="m" tickLine={false} /><YAxis tickFormatter={fmt} width={36} tickLine={false} axisLine={false} />
-                <Tooltip formatter={(v) => ugx(Number(v))} /><Line dataKey="expected" stroke="#9aa89f" strokeDasharray="4 4" dot={false} /><Line dataKey="collected" stroke="#0e3b43" strokeWidth={3} /></LineChart>
+              <LineChart data={monthly}><CartesianGrid vertical={false} stroke="var(--rx-chart-grid)" /><XAxis dataKey="m" tickLine={false} /><YAxis tickFormatter={fmt} width={36} tickLine={false} axisLine={false} />
+                <Tooltip formatter={(v) => ugx(Number(v))} /><Line dataKey="expected" stroke="var(--rx-chart-secondary)" strokeDasharray="4 4" dot={false} /><Line dataKey="collected" stroke="var(--rx-chart-primary)" strokeWidth={3} /></LineChart>
             )}
           </ResponsiveContainer>
         </div>
